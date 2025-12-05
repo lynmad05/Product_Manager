@@ -1,34 +1,24 @@
 package com.tecsup.productmanager.ui.screens
+
 import android.widget.Toast
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.KeyboardOptions // Importante
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.input.KeyboardType // Importante
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.google.firebase.auth.FirebaseAuth
 import com.tecsup.productmanager.R
 
@@ -47,121 +37,139 @@ fun LoginScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .background(Color(0xFFF3F4F6)) // fondo gris claro
+            .padding(24.dp)
     ) {
-        // ------------------ TÍTULO SUPERIOR ------------------
         Column(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 24.dp)
-                .fillMaxWidth(),
+            modifier = Modifier.align(Alignment.TopCenter),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Programación Móvil - Tecsup",
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center
+                text = "Tecsup - Product Manager",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 16.dp),
+                color = Color(0xFF0D47A1)
             )
         }
 
-        // ------------------ CONTENIDO PRINCIPAL ------------------
-        Column(
+        // ---------- CARD CENTRAL ----------
+        Card(
             modifier = Modifier
                 .align(Alignment.Center)
                 .fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            shape = RoundedCornerShape(20.dp),
+            elevation = CardDefaults.cardElevation(8.dp)
         ) {
-            // IMAGEN Tecsup (Asegúrate que R.drawable.logo_tec exista, sino comenta esta parte)
-            Image(
-                painter = painterResource(id = R.drawable.producto),
-                contentDescription = "Logo Tecsup",
+            Column(
                 modifier = Modifier
-                    .size(120.dp)
-                    .align(Alignment.CenterHorizontally)
-            )
+                    .padding(24.dp)
+                    .fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                // Imagen
+                Image(
+                    painter = painterResource(id = R.drawable.producto),
+                    contentDescription = "Logo",
+                    modifier = Modifier.size(140.dp)
+                )
 
-            Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
-            Text(
-                text = "Iniciar Sesión",
-                style = MaterialTheme.typography.headlineMedium
-            )
+                Text(
+                    text = "Iniciar Sesión",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF1A237E)
+                )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(24.dp))
 
-            OutlinedTextField(
-                value = email,
-                onValueChange = { email = it },
-                label = { Text("Correo electrónico") },
-                singleLine = true,
-                // CORRECCIÓN 1: Teclado específico para Email (ayuda al usuario)
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                modifier = Modifier.fillMaxWidth()
-            )
+                // EMAIL
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = { email = it },
+                    label = { Text("Correo electrónico") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
-            OutlinedTextField(
-                value = password,
-                onValueChange = { password = it },
-                label = { Text("Contraseña") },
-                visualTransformation = PasswordVisualTransformation(),
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                modifier = Modifier.fillMaxWidth()
-            )
+                // CONTRASEÑA
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = { password = it },
+                    label = { Text("Contraseña") },
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(24.dp))
 
-            Button(
-                onClick = {
-                    // CORRECCIÓN 2: .trim() elimina espacios accidentales al inicio o final
-                    val cleanEmail = email.trim()
-                    val cleanPassword = password.trim()
+                Button(
+                    onClick = {
+                        val cleanEmail = email.trim()
+                        val cleanPassword = password.trim()
 
-                    if (cleanEmail.isBlank() || cleanPassword.isBlank()) {
-                        Toast.makeText(context, "Complete todos los campos", Toast.LENGTH_SHORT).show()
-                        return@Button
-                    }
-
-                    isLoading = true
-
-                    auth.signInWithEmailAndPassword(cleanEmail, cleanPassword)
-                        .addOnCompleteListener { task ->
-                            isLoading = false
-                            if (task.isSuccessful) {
-                                Toast.makeText(context, "Inicio exitoso ✅", Toast.LENGTH_SHORT).show()
-                                onLoginSuccess()
-                            } else {
-                                // Muestra el error exacto de Firebase
-                                Toast.makeText(
-                                    context,
-                                    "Error: ${task.exception?.message}",
-                                    Toast.LENGTH_LONG
-                                ).show()
-                            }
+                        if (cleanEmail.isEmpty() || cleanPassword.isEmpty()) {
+                            Toast.makeText(context, "Complete todos los campos", Toast.LENGTH_SHORT).show()
+                            return@Button
                         }
-                },
-                enabled = !isLoading,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(if (isLoading) "Cargando.." else "Ingresar")
-            }
 
-            TextButton(
-                onClick = onNavigateToRegister
-            ) {
-                Text("¿No tienes cuenta? Regístrate aquí")
+                        isLoading = true
+
+                        auth.signInWithEmailAndPassword(cleanEmail, cleanPassword)
+                            .addOnCompleteListener { task ->
+                                isLoading = false
+                                if (task.isSuccessful) {
+                                    Toast.makeText(context, "Inicio exitoso", Toast.LENGTH_SHORT).show()
+                                    onLoginSuccess()
+                                } else {
+                                    Toast.makeText(context, "Error: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                                }
+                            }
+                    },
+                    enabled = !isLoading,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    shape = RoundedCornerShape(12.dp),
+
+                    // ⭐ NUEVO COLOR DEL BOTÓN ⭐
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF1565C0),   // Azul moderno
+                        contentColor = Color.White
+                    )
+                ) {
+                    Text(
+                        text = if (isLoading) "Cargando..." else "Ingresar",
+                        fontSize = 18.sp
+                    )
+                }
+
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                TextButton(onClick = onNavigateToRegister) {
+                    Text("¿No tienes cuenta? Regístrate aquí")
+                }
             }
         }
 
-        // ------------------ PIE DE PÁGINA ------------------
+        // PIE DE PÁGINA
         Text(
-            text = "Ailyn Medina Mallqui ",
-            style = MaterialTheme.typography.bodySmall,
+            text = "Ailyn Medina Mallqui",
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 8.dp),
+                .padding(bottom = 12.dp),
+            color = Color.Gray,
+            fontSize = 13.sp,
             textAlign = TextAlign.Center
         )
     }
