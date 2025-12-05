@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "2656646658",
+    "project_id": "productmanager-b773f",
+    "storage_bucket": "productmanager-b773f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:2656646658:android:611d41d6c3885628ff591b",
+        "android_client_info": {
+          "package_name": "com.tecsup.productmanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1-oYGQJPRVMTaD81jZa0FR5QkXJO3yq4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
